@@ -137,6 +137,76 @@ const a ; ❌
 ```
 
 
+## Difference b/w var and let*
+
+1. in `let` keyword re-declaration is not possible , but in `var` keyword re-declartion is possible.
+
+*eg:*
+```js 
+      var a = 10 ; 
+      var a ; ✅
+
+      let b = 90 ; 
+      let b ;  ❌
+```
+
+2. `let` keyword having *block scope* but `var` keyword having `functional scope` and `global scope`
+
+eg:
+
+```js
+          {
+             var x = 10 ; 
+             let y = 20 ; 
+             const z = 30 ; 
+
+             console.log(x);  // 10
+             console.log(y);  // 20
+             console.log(z);  // 30
+          }
+             console.log(x);  // 10  ✅
+             console.log(y);  ❌
+             console.log(z);  ❌
+
+
+      function scope()
+      {
+          for(var i=1 ; i<=5 ;i++)
+          {
+
+          }
+
+          console.log(i); // 6 
+      }
+
+      scope()
+```
+
+3. **variable hoisting** is possible in `var` keyword but in `let` not possible.
+
+
+### what is Variable Hoisting
+
+* if we declared any variable by using `var` keyword and we access it before its declartion.
+the declaration will move to top and it will give the output as `undefined`.
+this process is called *variable hoisting*.
+
+eg: 
+
+```js
+
+              console.log(x);   // undefined
+              var x ; 
+
+
+              console.log(y);   // undefined
+              var y = 20 ;
+```
+
+
+
+
+
 ## Datatype 
 
 * `Datatype` is used to know what kind of data we want to store in any variable.
@@ -272,3 +342,412 @@ console.log(typeof phNo)  // object
       console.log( 20 == "20" )    // true
       console.log( 20 === "20" )  // false
 ```
+
+
+
+## Function in Javascript
+
+* function is one block of code performing some specific task.
+
+* function is used for code reusability.
+
+### Named Function 
+
+* function having name , is called **Named Function.**
+
+*syntax*
+
+function functionname()
+{
+
+}
+
+functionname()
+
+* for executing the function we should call the function by the functionname.
+
+**function with parameters**
+```js
+
+    function add(a, b)
+    {
+        console.log(a + b)
+    }
+
+    add(2,8)
+    add(25,80)
+
+```
+
+**function with return statement**
+
+```js
+      function sub(a,b)
+      {
+          return a - b ;
+      }
+
+      let res = sub(40,10)
+      console.log(res)
+```
+
+
+
+
+
+### Anonymous Function 
+
+* any function that does not have name is called as *anonymous function*
+
+*syntax*
+
+function()
+{
+
+}
+
+* here we can't execute the function because this function does not have any name.
+
+### Function with Expression 
+
+*syntax*: 
+
+   variable = function()
+              {
+                  
+              }
+
+  *example*
+
+  ```js
+
+            let add = function()
+                     {
+                          console.log(10 + 5);
+                     }
+
+              add();
+  ```
+
+**write one js program to check number is prime or not by using function**
+
+
+### Arrow Function 
+
+*syntax*
+
+variable = ()=>{
+
+}
+
+*example*
+
+```js
+          let add =(a,b)=>{
+            console.log(a+b);
+          }
+          add();
+```
+
+**Note: in arrow function if there is only one statement that time no need to use return keyword and { }**
+
+
+```js
+
+     let multiply = (a,b)=> a * b ;
+
+     console.log(multiply(2,8));
+     
+```
+
+
+**write a js program to find the numbe is armstrong or not**
+
+
+### Nested Function
+
+* creating one function inside another function is called as nested function.
+
+*eg*
+```js
+      let outer = ()=>{
+          console.log("i am outer function")
+
+          let inner= ()=>{
+              console.log("i am inner function")
+          }
+          inner();
+      }
+      outer();
+```
+
+#### what is Lexical Scooping
+
+* in nested function inner function can access the properties of outer function but the outer function can't access the properties of inner function is called as *Lexical Scooping*
+
+```js
+        let parent = ()=>{
+
+        let bike = "RE"
+
+        let child = ()=>{
+                let mobile = "iphone"
+                console.log(`bike name is : ${bike}`)
+                console.log(`mobile name is : ${mobile}`)
+        }
+
+        // console.log(mobile)  not possible
+
+        child();
+        }
+
+        parent();
+```
+
+### Higher Order Function and Callback Function 
+
+**HigherOrderFunction**
+
+* any function that takes/accepts any other function as parameter/argument is called as *HigherOrder function*
+
+**callback function**
+
+* the function we are sending as a argument to the higher order function, is called as *callback function*
+
+
+```js
+        let abc = (x)=>{
+
+        console.log("i am abc function")
+        x();
+        }
+
+        abc(()=>{
+
+        console.log("how are you")
+        })
+```
+
+### IIFE (Immediate Invoke Function Expression)
+
+* this funcion executes only once.
+*eg:*
+```js
+         (
+            function()
+            {
+              console.log("database connected")
+            }
+         )();
+
+      // iife function with parameter
+
+      (
+        function(port)
+        {
+            console.log("server is running on port number ",port)
+        }
+      )(3000);
+```
+
+
+
+## String 
+
+* String is single or collection of characters enclosed with single quote/double quote / backticks.
+
+eg:
+
+```js
+
+      let str1 = 'hi'
+      let str2 = "hi"
+      let str3 = `hello
+      how 
+      are 
+      you`
+```
+
+**note:** 
+         if we want to take multiline string then we can enclosed the string by using backtick.
+
+### String Interpolation / Template Literals
+
+* accessing the variable inside string is called template literals.
+* for this string should be enclosed with backtick and the variable we want to access should be written inside ${}
+
+eg: 
+
+```js
+
+        let a = 10 ; 
+        let b = 20 ;
+        let myName = "santanu"
+
+        console.log(`the addition of ${a} and ${b} is : ${a+b}`)
+
+        console.log(`my name is : ${myName}`)
+```
+
+
+**lenth property**
+
+ * it is used to know the length of any string.
+
+```js
+      let msg = "how are you"
+      console.log(msg.length);   // 11
+```
+
+### String Methods 
+
+**1. toUpperCase()**
+    
+   * this method is used to convert the string into uppercase and it will return one new string.
+
+   * it will not change the original string.
+
+  ```js
+          let str4 = "Hello"
+
+          let upper = str4.toUpperCase();
+          console.log(upper)                    // HELLO
+
+          console.log(str4.toUpperCase())      // HELLO
+
+          console.log(str4)         // Hello
+  ```
+
+
+**2. toLowerCase()**
+    
+   * this method is used to convert the string into lowercase and it will return one new string.
+
+   * it will not change the original string.
+
+**3. trim()**
+
+  * this method is used to remove space from both the sides of the string. 
+eg: 
+  ```js
+          let str6 = "  hi  "
+          let str7 = str6.trim();
+
+        console.log(str6.length)    // 6
+        console.log(str7.length)   // 2
+  ```
+
+**4. indexOf()**
+
+ * it is used to know the index of the given character.
+
+ * it will take the first occurance of the character.
+
+ * if the character is not present, it will return -1.
+
+ ```js
+      let str8 = "hello how are you"
+      console.log(str8.indexOf('o'))   // 4
+      console.log(str8.indexOf('l'))  // 2
+      console.log(str8.indexOf('z')) // -1
+ ```
+
+ 
+**5. lastIndexOf()**
+
+ * it will take the last occurance index of the character.
+
+ * if the character is not present, it will return -1.
+
+ ```js
+        console.log(str8.lastIndexOf('o'))  // 15
+      console.log(str8.lastIndexOf('l'))   // 3
+      console.log(str8.lastIndexOf('z'))  // -1
+ ```
+
+ **6. charAt()**
+
+  * this method is used to know which character is present at the given index.
+
+  ```js
+          console.log(str8.charAt(1))  // e
+  ```
+
+  **7. concat()**
+
+  * this method is used to combine / merge two or more than two strings and it will return one new string.
+
+  ```js
+          console.log(str7.concat(" ",str8)) // hi hello how are you
+  ```
+
+  **8. includes()**
+
+  * it is used to know the given string is present or not. 
+
+  * if it is present it will return true otherwise it will return false.
+
+  ```js
+     
+      console.log(str8.includes("me"))     // false
+      console.log(str8.includes("you"))   // true 
+  ```
+
+
+  **9. replace()**
+
+  * this method is used to replace one string with another string.
+  * it will replace only the first one.
+
+  ```js
+    let sentence = `I am from bangalore, I love bangalore`
+
+    console.log(sentence.replace("bangalore","chennai"))  
+
+    // I am from chennai, I love bangalore.
+  ```
+
+  **10. replaceAll()**
+
+  * this method is used to replace all the string.
+
+  ```js
+     console.log(sentence.replaceAll("bangalore","chennai"))  
+
+    // I am from chennai, I love chennai.
+  ```
+
+  **11. split()**
+
+  * this method is used to convert string into array.
+
+  ```js
+     let greet =  "how are you"
+
+    console.log(greet.split(" "))  // ["how","are","you"]
+    console.log(greet.split(""))  // ['h', 'o', 'w', ' ', 'a', 'r', 'e', ' ', 'y', 'o', 'u']
+    console.log(greet.split())   // ['how are you']
+  ```
+
+
+  **12. slice()**
+
+  * this method is used to extract some part of another string.
+
+  * it takes two parameters. (startIndex, endIndex) , it does not include endIndex value.
+
+  * slice() can take negative indexing also.
+
+  * endIndex value should be greater than startIndex.
+
+
+  **13. substring()**
+
+  * this method is also used to extract some part of another string.
+
+  * it takes two parameters. (startIndex, endIndex) , it does not include endIndex value.
+
+  * here we can't provide negative value. if we are using that will be considered as 0.
+
+  * here if we are giving endIndex value smaller than startIndex , it will swap the values and provide the output.
+
