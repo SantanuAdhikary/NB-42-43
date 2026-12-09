@@ -109,3 +109,66 @@ let fullstack = frontend.concat(backend)
 console.log(fullstack)
 
 
+// ! 9. splice()
+
+console.log("\n\t\t splice() ")
+
+
+let arr3 = [10,20,30,40,50,60,70]
+console.log(arr3)
+
+arr3.splice(1,3)
+console.log(arr3)
+
+console.log("-------------------------")
+
+let arr4 = [10,20,30,40,50,60,70]
+
+arr4.splice(1,3,100)
+console.log(arr4)
+
+console.log("-------------------------")
+
+let arr5 = [10,20,30,40,50,60,70]
+
+arr5.splice(2,0,25)
+console.log(arr5)
+
+
+// ! 10. reverse()
+
+console.log("\n\t\t reverse() ")
+
+let laptops = ["hp","acer","dell","samsung"]
+
+console.log(laptops)
+
+laptops.reverse()
+
+console.log(laptops)
+
+
+// ! 11. join()
+
+console.log("\n\t\t join() ")
+
+let sname= ['s','a','n','t','a','n','u']
+console.log(sname)
+
+console.log(sname.join(""))
+
+
+console.log("\n\t\t reverse string ")
+
+let str = "hello"
+
+let rev = str.split("").reverse().join("")
+console.log(rev)
+
+// ! 12. flat()
+
+let nestedArr = [1,2,3,[4,5,6,[7,8,9,[10,11,12]]]]
+
+console.log(nestedArr)
+
+console.log(nestedArr.flat(Infinity))
