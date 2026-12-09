@@ -751,3 +751,212 @@ eg:
 
   * here if we are giving endIndex value smaller than startIndex , it will swap the values and provide the output.
 
+## Array 
+
+* Array is one linear data-structure where we can store multiple values in continuous manner.
+
+* in javascript we can store both homogeneous and heterogeneous data inside array.
+
+* array index starts from 0.
+
+**How to declare Array**
+```js
+       let arr = [10,20,30]
+       console.log(arr);
+```
+
+**How to access Array elements**
+
+```js
+       console.log(arr[0])
+       console.log(arr[1])
+```
+
+**How to modify array element**
+
+```js
+          arr[2] = 300;
+```
+
+### Array Methods 
+
+
+**1. push()**
+
+* this method is used to add element at the end of array.
+
+```js
+        let marks = [75,80,95,65]
+        marks.push(90)
+        console.log(marks)          //  [75, 80, 95, 65, 90]
+```
+
+**2. pop()**
+
+* used to remove the last element of the array.
+
+```js
+        let food = ["biriyani","maggie","fried rice","umpa"]
+
+        food.pop();
+        console.log(food)   // ['biriyani', 'maggie', 'fried rice']
+```
+
+**3. shift()**
+
+* used to remove the element from the start.
+
+```js
+        let movies = ["leo","master","beast","jananayagan"]
+
+        movies.shift()
+
+        console.log(movies)   //   ['master', 'beast', 'jananayagan']
+```
+
+
+**4. unshift()**
+
+* used to add element at the start.
+
+```js
+        let series = ["dark","12 monkeys","f.r.i.e.n.d.s"]
+
+        series.unshift("money heist")
+
+   console.log(series) //  ['money heist','dark','12 monkeys','f.r.i.e.n.d.s']
+```
+
+**5. indexOf()**
+
+ *  this method is used to know the first occurance index of any given element of the array.
+
+**6. lastIndexOf()**
+
+ *  this method is used to know the last occurance index of any given element of the array.
+
+ ```js
+        let numbers = [50,10,20,40,30,10]
+
+        console.log(numbers.indexOf(10))        // 1
+        console.log(numbers.indexOf(15))       // -1
+
+        console.log(numbers.lastIndexOf(10))   // 5
+
+ ```
+
+ **7. includes()**
+
+ * used to check element is present or not in the array. 
+ * it returns boolean (true/false)
+
+ ```js
+      console.log(numbers.includes(100))   // false
+      console.log(numbers.includes(30))   // true
+ ```
+
+ **8. concat()**
+
+ * used to combine/merge two or more than two arrays and it will return one new array.
+
+ ```js
+ 
+        let frontend = ["html","css","react"]
+        let backend = ["node","express","mongodb"]
+
+        let fullstack =  frontend.concat(backend)
+
+        console.log(fullstack)  // ['html', 'css', 'react', 'node', 'express', 'mongodb']
+ ```
+
+ **9. join()**
+
+ * used to convert any array into string.
+
+ ```js
+      let charArr = ['h','e','l','l','o']
+
+      let str = charArr.join("")
+
+      console.log(str)    // hello
+
+      let words = ["we","love","javascript"]
+
+       let sentence = words.join(" ")
+       console.log(sentence)       // we love javascript
+ ```
+
+ **10. reverse()**
+
+ * used to reverse the original array.
+
+ ```js
+        let arr3 = [1,2,3,4,5]
+
+        arr3.reverse()
+
+        console.log(arr3)   // [5,4,3,2,1]
+ ```
+
+
+
+**11. splice() method**
+
+* this method is used to modify/change the original array.
+
+* by using this method we can remove , replace and add the element in array.
+
+* it can take 3 parameters (startIndex, deleteCount , replacementValue)
+
+*eg : 1*
+```js
+
+   let arr4 = [10,20,30,40,50,60]
+
+   arr4.splice(1,2)
+
+  console.log(arr4)     // [10, 40, 50, 60]
+```
+
+*eg : 2*
+```js
+
+  let arr5 = [100,200,300,400,500,600]
+
+  arr5.splice(2,2,700) 
+
+  console.log(arr5)    // [100, 200, 700, 500, 600]
+```
+
+*eg : 3*
+```js
+
+    let arr6 = ["java","node","express","python"]
+
+    arr6.splice(2,0,"javascript")
+
+    console.log(arr6)  // ['java', 'node', 'javascript', 'express', 'python']
+```
+
+**12. slice()**
+
+* it is used to extract some part of array. 
+* it will not modify the original array. 
+* it takes two parameters(startIndex, endIndex) but it does not include endIndex value.
+
+```js
+        let numbers = [10,20,30,40,50]
+
+        console.log(numbers.slice(1,4))  // [20, 30, 40]
+```
+
+**13. flat()**
+
+* The `flat()` method concatenates sub-array elements.
+
+```js
+const arr = [1, 2, [3, 4, [5, 6]]];
+console.log(arr.flat()); 
+// Output: [1, 2, 3, 4, [5, 6]]
+
+```
