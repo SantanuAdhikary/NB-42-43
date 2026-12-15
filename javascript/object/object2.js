@@ -154,3 +154,48 @@ console.log("\n\t\t Object.isSealed() \n")
 
 console.log(Object.isSealed(mobile))    // true
 console.log(Object.isSealed(emp))      // false 
+
+
+// ! 8. Object.assign()
+
+
+console.log("\n\t\t Object.assign() \n")
+
+let user = {
+    uname : "smith",
+    uid:1201
+}
+
+let address = {
+   city : "bangalore",
+   pin:123456
+}
+
+let jobDetails = {
+    role : "developer",
+    company : "abc",
+    location : "madurai"
+}
+
+let userDetails = Object.assign({},user,address,jobDetails)
+console.log(userDetails)
+
+console.log("----jobdetails---")
+console.log(jobDetails)
+
+console.log("----address----")
+console.log(address)
+
+console.log("----user-----")
+console.log(user)
+
+
+
+// ! 9. hasOwnProperty()
+
+console.log("\n\t\t hasOwnProperty() \n")
+
+
+console.log(user.hasOwnProperty("uname"))
+console.log(user.hasOwnProperty("phNo"))
+
