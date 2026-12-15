@@ -10,3 +10,7 @@
 10. what is Function Currying 
 11. difference b/w slice() and substring()
 12. how to convert string into array
+13. slice() vs splice() method in array
+14. map(),filter(),reduce(),forEach()
+15. Object.sealed() vs Object.freeze() method 
+16. what is Object.assign() method 
